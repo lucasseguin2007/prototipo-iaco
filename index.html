@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IACO | Sistema de Gestion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <section id="login" class="login-view">
+    <div class="login-card">
+      <aside class="login-brand">
+        <div class="brand-mark large">
+          <img src="http://www.iaco.com.ar/wp-content/uploads/2023/01/logo-iaco-HD-300x116.jpg" alt="IACO Construcciones" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span>IACO</span>
+        </div>
+        <div class="feature-list">
+          <p><i>✓</i> Gestion centralizada de obras y proyectos</p>
+          <p><i>✓</i> Control de stock y materiales en tiempo real</p>
+          <p><i>✓</i> Firma electronica y ordenes de compra digitales</p>
+          <p><i>✓</i> Reportes contables y seguimiento presupuestario</p>
+        </div>
+        <small>Santa Rosa, La Pampa · Est. 1977</small>
+      </aside>
+      <main class="login-form">
+        <header>
+          <h1>Bienvenido</h1>
+          <p>Ingresa tus credenciales para acceder al sistema</p>
+        </header>
+        <label>Correo electronico<input type="email" value="usuario@iaco.com.ar"></label>
+        <label>Contrasena<input type="password" value="123456789"></label>
+        <fieldset>
+          <legend>Perfil de acceso</legend>
+          <label class="radio"><input type="radio" name="role" value="admin" checked> Administrativo</label>
+          <label class="radio"><input type="radio" name="role" value="vp"> Vicepresidente</label>
+          <label class="radio"><input type="radio" name="role" value="engineer"> Ingeniero</label>
+          <label class="radio"><input type="radio" name="role" value="foreman"> Maestro de Obra</label>
+        </fieldset>
+        <div class="login-options">
+          <label class="check"><input type="checkbox" checked> Recordar sesion</label>
+          <a href="#">¿Olvidaste tu contrasena?</a>
+        </div>
+        <button class="btn primary wide" id="loginBtn">Ingresar al Sistema</button>
+        <footer>IACO Construcciones SA · Sistema de Gestion v1.0</footer>
+      </main>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="logo-row">
+        <span class="brand-mark">
+          <img src="http://www.iaco.com.ar/wp-content/uploads/2023/01/logo-iaco-HD-300x116.jpg" alt="IACO Construcciones" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span>IACO</span>
+        </span>
+        <button id="menuClose" aria-label="Cerrar menu">×</button>
+      </div>
+      <div class="user-card"><span class="avatar" id="avatar">LA</span><div><strong id="userName">Lucas Administrador</strong><small id="userRole">Personal Administrativo</small></div></div>
+      <nav id="mainNav"></nav>
+      <button class="logout nav-item" data-action="logout"><span>↪</span>Cerrar Sesion</button>
+      <div class="system-version">Sistema de Gestion</div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <button id="menuOpen" class="icon-btn" aria-label="Abrir menu">☰</button>
+        <div class="global-search"><span>⌕</span><input placeholder="Buscar obras, pedidos, facturas..."></div>
+        <button class="icon-btn notification" aria-label="Notificaciones">◉<b>3</b></button>
+        <span class="top-avatar avatar" id="topAvatar">LA</span>
+      </header>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
